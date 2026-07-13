@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Арбузная компания «Сочный рай»</title>
+  <!-- Font Awesome 6 (бесплатные иконки) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background: #faf7f0;
+      color: #2d3e2b;
+      line-height: 1.5;
+    }
+
+    /* контейнер */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* шапка */
+    .header {
+      background: linear-gradient(145deg, #1f4f1f, #2d6a2d);
+      color: #fef9e7;
+      padding: 20px 0;
+      box-shadow: 0 8px 20px rgba(0, 40, 0, 0.25);
+      border-bottom: 4px solid #f1c40f;
+    }
+
+    .header-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .logo i {
+      font-size: 2.4rem;
+      color: #f1c40f;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+
+    .logo span {
+      background: #f1c40f;
+      color: #1f4f1f;
+      padding: 0 12px;
+      border-radius: 40px;
+      font-size: 1rem;
+      margin-left: 6px;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      font-weight: 500;
+      font-size: 1.1rem;
+    }
+
+    .nav a {
+      color: #fef9e7;
+      text-decoration: none;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+
+    .nav a:hover {
+      border-bottom-color: #f1c40f;
+      color: #ffe484;
+    }
+
+    .header-phone {
+      font-size: 1.2rem;
+      background: #f1c40f;
+      color: #1f4f1f;
+      padding: 8px 22px;
+      border-radius: 60px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .header-phone i {
+      color: #1f4f1f;
+    }
+
+    /* герой */
+    .hero {
+      background: linear-gradient(135deg, #fef9e7 0%, #f7f0d6 100%);
+      padding: 60px 0 70px;
+      border-bottom: 2px dashed #c0b28a;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .hero-text {
+      flex: 1 1 350px;
+    }
+
+    .hero-text h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: #1f4f1f;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero-text h1 i {
+      color: #e67e22;
+      margin-right: 8px;
+    }
+
+    .hero-text .sub {
+      font-size: 1.3rem;
+      color: #3d5e3a;
+      margin-bottom: 30px;
+      border-left: 6px solid #f1c40f;
+      padding-left: 20px;
+      background: rgba(241, 196, 15, 0.1);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .hero-btn {
+      background: #e67e22;
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.3rem;
+      padding: 16px 44px;
+      border-radius: 60px;
+      cursor: pointer;
+      box-shadow: 0 8px 0 #b85e1a;
+      transition: 0.08s linear;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 2px 0 #b85e1a;
+    }
+
+    .hero-btn i {
+      font-size: 1.6rem;
+    }
+
+    .hero-image {
+      flex: 1 1 350px;
+      text-align: center;
+    }
+
+    .hero-image i {
+      font-size: 18rem;
+      color: #1f4f1f;
+      filter: drop-shadow(0 20px 30px rgba(0, 60, 0, 0.25));
+      background: rgba(241, 196, 15, 0.15);
+      padding: 30px;
+      border-radius: 60% 40% 50% 30%;
+      transition: 0.3s;
+    }
+
+    .hero-image i:hover {
+      transform: scale(1.02) rotate(-3deg);
+    }
+
+    /* преимущества */
+    .features {
+      padding: 60px 0 50px;
+      background: #fffcf5;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #1f4f1f;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    .section-title:after {
+      content: "🍉";
+      display: block;
+      font-size: 2rem;
+      margin-top: 4px;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 40px 20px 40px 20px;
+      padding: 30px 25px;
+      flex: 1 1 200px;
+      max-width: 260px;
+      box-shadow: 0 12px 24px rgba(0, 30, 0, 0.07);
+      border: 1px solid #e5ddc5;
+      transition: 0.25s;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: #f1c40f;
+      box-shadow: 0 18px 30px rgba(0, 50, 0, 0.12);
+    }
+
+    .card i {
+      font-size: 3.4rem;
+      color: #e67e22;
+      margin-bottom: 18px;
+      background: #fef3e0;
+      padding: 16px;
+      border-radius: 30px;
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      color: #1f4f1f;
+    }
+
+    .card p {
+      color: #4d5f49;
+      font-size: 1rem;
+    }
+
+    /* каталог / арбузы */
+    .catalog {
+      background: #f3efe4;
+      padding: 60px 0;
+    }
+
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .product-item {
+      background: #fffdf8;
+      border-radius: 50px 20px 50px 20px;
+      padding: 25px 20px 30px;
+      flex: 1 1 200px;
+      max-width: 230px;
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
+      border: 1px solid #d6cdb3;
+      transition: 0.2s;
+    }
+
+    .product-item:hover {
+      border-color: #b68b40;
+      background: #fffffa;
+    }
+
+    .product-item i {
+      font-size: 4.6rem;
+      color: #2d6a2d;
+      margin-bottom: 8px;
+    }
+
+    .product-item .name {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #1f4f1f;
+    }
+
+    .product-item .desc {
+      font-size: 0.9rem;
+      color: #4b5f47;
+      margin: 8px 0;
+    }
+
+    .product-item .price {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #b85e1a;
+      background: #fbf3e0;
+      display: inline-block;
+      padding: 4px 20px;
+      border-radius: 60px;
+      margin-top: 6px;
+    }
+
+    .badge {
+      background: #f1c40f;
+      color: #1f4f1f;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 40px;
+      margin-left: 8px;
+      text-transform: uppercase;
+    }
+
+    /* о компании */
+    .about {
+      padding: 60px 0;
+      background: #fefcf7;
+    }
+
+    .about-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-text {
+      flex: 1 1 300px;
+    }
+
+    .about-text h2 {
+      font-size: 2.4rem;
+      color: #1f4f1f;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      margin-bottom: 18px;
+      color: #3a4d36;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .stat-item {
+      background: #eaf3e6;
+      padding: 14px 24px;
+      border-radius: 60px;
+      font-weight: 600;
+    }
+
+    .stat-item i {
+      color: #e67e22;
+      margin-right: 8px;
+    }
+
+    .about-image {
+      flex: 1 1 280px;
+      text-align: center;
+      background: #d9e3cf;
+      padding: 30px 10px;
+      border-radius: 120px 30px 120px 30px;
+    }
+
+    .about-image i {
+      font-size: 10rem;
+      color: #1f4f1f;
+      opacity: 0.8;
+    }
+
+    /* контакты */
+    .contacts {
+      background: #1f4f1f;
+      color: #fef9e7;
+      padding: 50px 0 40px;
+    }
+
+    .contacts-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .contacts h3 {
+      font-size: 1.8rem;
+      margin-bottom: 18px;
+    }
+
+    .contacts i {
+      color: #f1c40f;
+      width: 30px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 14px 0;
+      font-size: 1.1rem;
+    }
+
+    .contact-item a {
+      color: #fef9e7;
+      text-decoration: none;
+      border-bottom: 1px dotted #f1c40f;
+    }
+
+    .footer {
+      background: #123012;
+      text-align: center;
+      padding: 24px 0;
+      color: #b8c9b0;
+      border-top: 2px solid #2d6a2d;
+    }
+
+    .footer i {
+      color: #f1c40f;
+    }
+
+    @media (max-width: 700px) {
+      .header-content {
+        flex-direction: column;
+        gap: 18px;
+        text-align: center;
+      }
+      .nav {
+        justify-content: center;
+        gap: 16px;
+      }
+      .hero-text h1 {
+        font-size: 2.4rem;
+      }
+      .hero-image i {
+        font-size: 12rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- шапка -->
+<header class="header">
+  <div class="container header-content">
+    <div class="logo">
+      <i class="fas fa-watermelon"></i>
+      Сочный рай <span>арбузы</span>
+    </div>
+    <div class="nav">
+      <a href="#">Главная</a>
+      <a href="#catalog">Арбузы</a>
+      <a href="#about">О нас</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+    <div class="header-phone">
+      <i class="fas fa-phone-alt"></i> +375 (29) 123-45-67
+    </div>
+  </div>
+</header>
+
+<!-- герой -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <h1><i class="fas fa-seedling"></i> Арбузы <br>с собственных полей</h1>
+      <div class="sub">Сладкие, сочные, экологически чистые — от производителя</div>
+      <button class="hero-btn" onclick="alert('Спасибо за заказ! Менеджер свяжется с вами. 🍉')">
+        <i class="fas fa-shopping-cart"></i> Заказать оптом
+      </button>
+      <p style="margin-top: 28px; font-size: 0.95rem; color: #3d5e3a;">
+        <i class="fas fa-truck" style="color: #e67e22;"></i> Доставка по всей стране · Скидки от 100 кг
+      </p>
+    </div>
+    <div class="hero-image">
+      <i class="fas fa-watermelon"></i>
+    </div>
+  </div>
+</section>
+
+<!-- преимущества -->
+<section class="features">
+  <div class="container">
+    <h2 class="section-title">Почему выбирают нас</h2>
+    <div class="cards">
+      <div class="card">
+        <i class="fas fa-leaf"></i>
+        <h3>Эко-ферма</h3>
+        <p>Выращиваем без химикатов, только натуральные удобрения</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-hand-holding-heart"></i>
+        <h3>Свежесть</h3>
+        <p>Сбор за 24 часа до отправки, храним в идеальных условиях</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-tags"></i>
+        <h3>Цена от поля</h3>
+        <p>Никаких посредников — выгодные оптовые цены</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-star"></i>
+        <h3>Высший сорт</h3>
+        <p>Только спелые, сахаристые арбузы с Brix > 12%</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- каталог -->
+<section class="catalog" id="catalog">
+  <div class="container">
+    <h2 class="section-title">Наш ассортимент</h2>
+    <div class="product-grid">
+      <div class="product-item">
+        <i class="fas fa-watermelon"></i>
+        <div class="name">Астраханский <span class="badge">хит</span></div>
+        <div class="desc">Классический, сладкий, вес 8–12 кг</div>
+        <div class="price">₽ 55/кг</div>
+      </div>
+      <div class="product-item">
+        <i class="fas fa-watermelon"></i>
+        <div class="name">Кримсон Свит</div>
+        <div class="desc">Ярко-красный, хрустящий, вес 6–10 кг</div>
+        <div class="price">₽ 65/кг</div>
+      </div>
+      <div class="product-item">
+        <i class="fas fa-watermelon"></i>
+        <div class="name">Медовый гигант</div>
+        <div class="desc">Махровый сахар, вес до 18 кг</div>
+        <div class="price">₽ 72/кг</div>
+      </div>
+      <div class="product-item">
+        <i class="fas fa-watermelon"></i>
+        <div class="name">Жёлтый рай <span class="badge">новинка</span></div>
+        <div class="desc">Необычный, мёдовый вкус, вес 5–7 кг</div>
+        <div class="price">₽ 85/кг</div>
+      </div>
+    </div>
+    <p style="text-align: center; margin-top: 40px; font-size: 1.1rem;">
+      <i class="fas fa-arrow-right" style="color: #e67e22;"></i> 
+      Индивидуальные сорта — по запросу. <strong>Звоните!</strong>
+    </p>
+  </div>
+</section>
+
+<!-- о компании -->
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-text">
+      <h2><i class="fas fa-tractor" style="color: #2d6a2d;"></i> Компания «Сочный рай»</h2>
+      <p>Мы семейная ферма из Краснодарского края. Более 15 лет занимаемся выращиванием арбузов на площади 120 га. Используем капельный полив, севооборот и только проверенные семена.</p>
+      <p>Каждый арбуз проходит ручной отбор. Мы гордимся репутацией поставщика для крупных сетей и небольших магазинов.</p>
+      <div class="about-stats">
+        <div class="stat-item"><i class="fas fa-trophy"></i> 15+ лет</div>
+        <div class="stat-item"><i class="fas fa-truck"></i> 200+ партнеров</div>
+        <div class="stat-item"><i class="fas fa-smile"></i> 98% довольных</div>
+      </div>
+    </div>
+    <div class="about-image">
+      <i class="fas fa-watermelon"></i>
+      <p style="margin-top: 16px; font-weight: 600; color: #1f4f1f;">С любовью к каждому плоду</p>
+    </div>
+  </div>
+</section>
+
+<!-- контакты -->
+<section class="contacts" id="contacts">
+  <div class="container contacts-grid">
+    <div>
+      <h3><i class="fas fa-map-pin"></i> Свяжитесь с нами</h3>
+      <div class="contact-item"><i class="fas fa-phone"></i> <a href="tel:+375291234567">+375 (29) 123-45-67</a></div>
+      <div class="contact-item"><i class="fas fa-envelope"></i> <a href="mailto:info@watermelon.by">info@watermelon.by</a></div>
+      <div class="contact-item"><i class="fab fa-telegram"></i> @watermelon_sales</div>
+    </div>
+    <div>
+      <h3><i class="fas fa-clock"></i> График работы</h3>
+      <div class="contact-item"><i class="fas fa-calendar-day"></i> Пн–Пт: 8:00 – 20:00</div>
+      <div class="contact-item"><i class="fas fa-calendar-weekend"></i> Сб–Вс: 9:00 – 18:00</div>
+      <div class="contact-item"><i class="fas fa-warehouse"></i> Приём заказов 24/7</div>
+    </div>
+    <div>
+      <h3><i class="fas fa-truck"></i> Адрес</h3>
+      <div class="contact-item"><i class="fas fa-location-dot"></i> г. Минск, ул. Фруктовая, 12</div>
+      <div class="contact-item"><i class="fas fa-store"></i> Оптовый склад: Промзона 3, пав. 7</div>
+    </div>
+  </div>
+</section>
+
+<!-- подвал -->
+<footer class="footer">
+  <div class="container">
+    <p><i class="fas fa-watermelon"></i> 2026 «Сочный рай» — арбузы от фермера. Все права защищены.</p>
+    <p style="margin-top: 6px; font-size: 0.9rem;">Сделано с душой и любовью к арбузам <i class="fas fa-heart" style="color: #f1c40f;"></i></p>
+  </div>
+</footer>
+
+</body>
+</html>
